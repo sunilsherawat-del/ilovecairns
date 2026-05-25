@@ -3,7 +3,11 @@ import React from 'react'
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
 function Navigation() {
+    
     const pathname = usePathname()
+    const isBlogDetailPage =
+    pathname.split("/").length === 3 &&
+    pathname.startsWith("/blog/");
 
     const menuItems = [
         { name: "Home", path: "/" },
@@ -14,10 +18,10 @@ function Navigation() {
     ];
     return (
         <>
-            <header className="header-overlay">
+            <header className={`header ${isBlogDetailPage ? "" : "header-overlay"}`}>
                 <nav className="navbar navbar-expand-lg p-0">
                     <div className="container justify-content-between align-items-center">
-                        <a className="navbar-brand" href="/" style={{ color: '#fff' }}>Logo</a>
+                        <a className="navbar-brand" href="/" style={{ color: '#000' }}>Logo</a>
                         <button className="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#offcanvasExample" aria-controls="offcanvasExample">
                             <span className="navbar-toggler-icon" />
                         </button>

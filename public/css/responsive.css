@@ -49,6 +49,9 @@
 .blog-decription h1{
     font-size:44px;
 }
+.containerWidth{
+    margin-right:auto;
+}
 }
 @media(max-width:1199px){
 .search-filter{
@@ -329,6 +332,7 @@ nav.navbar button{
     bottom: 0;
     margin: auto;
     height: fit-content;
+    background: #fff;
 }
 .contact_btn{
     margin-right:70px;
@@ -458,14 +462,6 @@ nav.navbar button{
 .inner-banner h2, .inner-banner h1{
     font-size:40px;
 }
-.inner-banner{
-    clip-path:polygon(0% 0%, 100% 0%, 100% 82%, 41% 100%, 0 82%);
-    min-height:305px;
-}
-.inner-shadow{
-    clip-path:polygon(0% 0%, 100% 0%, 100% 80%, 46% 100%, 0 83%);
-    height:306px;
-}
 .nm_banner {
     height: 240px;
 }
@@ -510,6 +506,9 @@ header {
 }
 .profesion-detail{
     margin-bottom:0;
+}
+.captionImg img {
+    display: none;
 }
 }
 @media(max-width:575px){
@@ -579,14 +578,6 @@ header {
 }
 .header-overlay + * {
     padding-top: 78px;
-}
-.inner-banner {
-    min-height: 278px;
-    clip-path: polygon(0% 0%, 100% 0%, 100% 82%, 41% 100%, 0 82%);
-}
-.inner-shadow {
-    height: 280px;
-    clip-path: polygon(0% 0%, 100% 0%, 100% 80%, 46% 100%, 0 83%);
 }
 .nm_banner img{
     border-radius:15px;

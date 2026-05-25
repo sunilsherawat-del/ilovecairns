@@ -160,36 +160,37 @@ function page() {
     };
     // Share Button ====>
     const otherBusinessSlider = {
-        dots: false,
-        infinite: true,
-        speed: 500,
-        slidesToShow: 3,
-        slidesToScroll: 1,
-        margin: 10,
-        autoplay: true,
-        autoplaySpeed: 3000,
-        arrows: false,
-        responsive: [
-            {
-                breakpoint: 1024,
-                settings: {
-                    slidesToShow: 6,
-                }
-            },
-            {
-                breakpoint: 768,
-                settings: {
-                    slidesToShow: 4,
-                }
-            },
-            {
-                breakpoint: 480,
-                settings: {
-                    slidesToShow: 2,
-                }
+    dots: false,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 3,
+    slidesToScroll: 1,
+    autoplay: true,
+    autoplaySpeed: 3000,
+    arrows: false,
+
+    responsive: [
+        {
+            breakpoint: 1024,
+            settings: {
+                slidesToShow: 3,
             }
-        ]
+        },
+        {
+            breakpoint: 768,
+            settings: {
+                slidesToShow: 3,
+            }
+        },
+        {
+            breakpoint: 480,
+            settings: {
+                slidesToShow: 2,
+            }
+        }
+    ]
     };
+
     return (
         <>
 
@@ -200,57 +201,80 @@ function page() {
                 {/*header*/}
                 <Navigation />
 
-                {/*inner banner section*/}
-                <section className="imggalleryBox">
+                 <section className="inner-banner" style={{ background: 'url(/image/businessDetailBanner.jpg) no-repeat center center / cover' }}>
                     <div className="container">
                         <div className="row">
-                            <div className="col-12">
-                                <div className="row g-3 position-relative">
-                                    {/* Left Large Image */}
-                                    <div className="col-md-12">
-                                        <div className="main-image rounded-custom position-relative">
-                                            <img src={`${process.env.NEXT_PUBLIC_API_URL}/image/business/banner/${businessBanner}`} className="img-fluid" alt={businesName} />
-                                            {businesslogo?.trim() && (
-                                                <div className="siteLogo">
-                                                    <img
-                                                        src={`${process.env.NEXT_PUBLIC_API_URL}/image/business/logo/${businesslogo}`}
-                                                        alt="Business Logo"
-                                                    />
-
-                                                </div>
-
-                                            )}
-                                            {userId == 0 && (
-                                                <button
-                                                    className="claim-badge"
-                                                    onClick={() => handleClaim(businessId)}
-                                                >
-                                                    Claim
-                                                </button>
-                                            )}
-                                            {(paymentStatus) == "paid" && (
-                                                <span className="featured-badge">Featured </span>
-                                            )}
-
-                                        </div>
-                                    </div>
-                                </div>
+                            <div className="col-12 text-center">
+                                <nav aria-label="breadcrumb">
+                                    <ol className="breadcrumb justify-content-center">
+                                        <li className="breadcrumb-item"><a href="#">Home</a></li>
+                                        <li className="breadcrumb-item active" aria-current="page">{businesName}</li>
+                                    </ol>
+                                </nav>
+                                <h1>{businesName}</h1>
                             </div>
                         </div>
                     </div>
                 </section>
-                <section className="hotel_info my-4">
+
+                <section className="hotel_info my-40">
                     <div className="container">
                         <div className="row">
-                            <div className="col-12">
-                                <div className="d-flex align-items-end justify-content-between flex-wrap gap-4">
+                            
+                        </div>
+                        <div className="row row-gap-4">
+                            <div className="col-12 col-lg-8">
+                                {/*inner banner section*/}
+                                <div className="imggalleryBox mb-4">
+                                    <div className="row g-3 position-relative">
+                                        {/* Left Large Image */}
+                                        <div className="col-md-12">
+                                            <div className="main-image rounded-custom position-relative">
+                                                <img src={`${process.env.NEXT_PUBLIC_API_URL}/image/business/banner/${businessBanner}`} className="img-fluid" alt={businesName} />
+                                                {businesslogo?.trim() && (
+                                                    <div className="siteLogo">
+                                                        <img
+                                                            src={`${process.env.NEXT_PUBLIC_API_URL}/image/business/logo/${businesslogo}`}
+                                                            alt="Business Logo"
+                                                        />
+
+                                                    </div>
+
+                                                )}
+                                                {userId == 0 && (
+                                                    <button
+                                                        className="claim-badge"
+                                                        onClick={() => handleClaim(businessId)}
+                                                    >
+                                                        Claim
+                                                    </button>
+                                                )}
+                                                {(paymentStatus) == "paid" && (
+                                                    <span className="featured-badge">Featured </span>
+                                                )}
+
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div className="">
                                     <div className="title">
                                         <h2>{businesName}</h2>
                                         <address><i className="fal fa-map-marker-alt" /> {businesLocation}</address>
                                     </div>
-                                    {/* Share Button */}
+                                    {room_types && room_types.length > 0 && (
+                                        <div className="room-type">
+                                            <span>Feature:</span>
+                                            <ul className="list-keyword mb-0">
+                                                {room_types.map((room_type, index) => (
+                                                    <li key={index}>{room_type}</li>
+                                                ))}
+                                            </ul>
+                                        </div>
+                                    )}
 
-                                    <ul className="hotel_social_list d-flex list-unstyled gap-2 mb-0">
+                                    {/* Share Button */}
+                                    <ul className="hotel_social_list d-flex list-unstyled gap-2">
                                         {facebooklink && facebooklink !== "undefined" && (
                                             <li><a href={facebooklink}><img src="/image/facebook.png" alt="call" /></a></li>
                                         )}
@@ -278,20 +302,6 @@ function page() {
                                     </ul>
                                 </div>
 
-                                {room_types && room_types.length > 0 && (
-                                    <div className="room-type">
-                                        <span>Feature:</span>
-                                        <ul className="list-keyword mb-0">
-                                            {room_types.map((room_type, index) => (
-                                                <li key={index}>{room_type}</li>
-                                            ))}
-                                        </ul>
-                                    </div>
-                                )}
-                            </div>
-                        </div>
-                        <div className="row row-gap-4">
-                            <div className="col-12 col-lg-8">
                                 <div className="hotel-detail">
                                     <ul className="nav nav-pills position-sticky top-0 list-example">
                                         <li className="nav-item">
@@ -352,31 +362,16 @@ function page() {
                                             <div className="title mb-3 pb-lg-2">
                                                 <h3>Service List</h3>
                                             </div>
-                                            <ul className="listService list-unstyled">
+                                            <ul className="listService list-unstyled checkList">
                                                 {allservice.map((service) => (
                                                     <li key={service.business_service_id}><a href="#">{service.business_service}</a></li>
                                                 ))}
                                             </ul>
                                         </div>
                                     )}
-                                    <div className="card bg-request request-callback rounded-5">
-                                        <div className="title mb-3 pb-lg-2">
-                                            <h3>Location / Contacts</h3>
-                                        </div>
-                                        <ul className="listAddress list-unstyled">
-                                            <li><span><i className="fas fa-map-marker-alt" /> Address:</span> {businessaddress}</li>
-                                            <li><span><i className="fas fa-phone" /> Phone:</span> <a href={`tel:${businesscontact}`}>{businesscontact}</a></li>
-                                            <li><span><i className="fas fa-browser" /> Website:</span> <a href={`${businesswebsite}`} target="_blank">{businesswebsite}</a></li>
-                                        </ul>
-                                    </div>
                                 </div>
 
-                                <div className="cta_bx rounded-5 business_detail_cta_sidebar mt-4">
-                                    <img src="/image/business_detail_cta_sidebar.png" alt="user icon" />
-                                    <h4>Hungry in Darwin? Your table is waiting.</h4>
-                                    <a href="#">Explore Listings <i className="far fa-long-arrow-right" /></a>
-                                </div>
-                                <div className="sidebar-event event_hotel mt-4 pt-lg-3">
+                                <div className="sidebar-event event_hotel my-4 py-lg-3">
                                     <div className="title">
                                         <div className="d-flex align-items-center justify-content-between">
                                             <h3>Top 5 Hotels in {businesscity}</h3>
@@ -402,6 +397,21 @@ function page() {
 
                                         </ul>
                                     </div>
+                                </div>
+                                <div className="card bg-request request-callback rounded-5">
+                                    <div className="title mb-3 pb-lg-2">
+                                        <h3>Location / Contacts</h3>
+                                    </div>
+                                    <ul className="listAddress list-unstyled mb-0">
+                                        <li><span><i className="fas fa-map-marker-alt" /> Address:</span> {businessaddress}</li>
+                                        <li><span><i className="fas fa-phone" /> Phone:</span> <a href={`tel:${businesscontact}`}>{businesscontact}</a></li>
+                                        <li><span><i className="fas fa-browser" /> Website:</span> <a href={`${businesswebsite}`} target="_blank">{businesswebsite}</a></li>
+                                    </ul>
+                                </div>
+                                <div className="cta_bx rounded-5 business_detail_cta_sidebar mt-4 pt-5 pb-0">
+                                    <h4>Hungry in Darwin? Your table is waiting.</h4>
+                                    <a href="#">Explore Listings <i className="far fa-long-arrow-right" /></a>
+                                    <img src="/image/business_detail_sidebar.png" alt="user icon" className='mt-4 mb-0' />
                                 </div>
                             </div>
                         </div>
@@ -456,7 +466,7 @@ function page() {
                                     </div>
                                     <div className="col-12 col-md-4 col-lg-3">
                                         <div className="card-cta">
-                                            <img src="/image/card-cta.png" alt="cta" />
+                                            <img src="/image/ctaBusinessIcon1.jpg" alt="cta" />
                                             <div className="caption">
                                                 <h3><small>Planning a trip to the</small> <em>Northern Territory?</em></h3>
                                                 <a href="#" className="d-flex align-items-center gap-2 justify-content-center">Check Guide <i className="far fa-arrow-right" /></a>

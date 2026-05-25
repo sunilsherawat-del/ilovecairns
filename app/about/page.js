@@ -14,20 +14,20 @@ const page = () => {
                 <Aosinit />
                 {/*header*/}
                 <Navigation />
-                <section className="inner-banner about-banner" style={{ background: 'url(/image/profession-listing.png) no-repeat center center / cover' }}>
+                <section className="inner-banner about-banner" style={{ background: 'url(/image/bannerAbout.jpg) no-repeat center center / cover' }}>
                     <div className="container">
                         <div className="row justify-content-center">
-                            <div className="col-12 col-lg-6 text-center pt-4">
+                            <div className="col-12 col-lg-7 text-center pt-4">
                                 <h1 className="mb-3">Connecting NT – One Local Business at a Time</h1>
                                 <p className="text-white">ilovent is Darwin’s trusted, home‑grown business directory. Built by locals, for locals – making it easier to find, support, and grow Top End businesses.</p>
-                                <a href="#" className="btn btn-theme rounded-4 me-2">Explore Darwin Businesses</a>
-                                <a href="#" className="btn btn-theme rounded-4">List Your Business Free</a>
+                                <a href="#" className="btn btn-theme rounded-3 me-2">Explore Darwin Businesses</a>
+                                <a href="#" className="btn btn-theme rounded-3">List Your Business Free</a>
                             </div>
                         </div>
                     </div>
                 </section>
                 <div className="inner-shadow" />
-                <section className="about mt-80 mb-40">
+                <section className="about my-80">
                     <div className="container">
                         <div className="row row-gap-4">
                             <div className="col-12 col-lg-6">
@@ -42,7 +42,7 @@ const page = () => {
                             </div>
                             <div className="col-12 col-lg-6">
                                 <div className="imgBx rounded-5 overflow-hidden">
-                                    <img src="/image/aboutStore.jpg" className="img-fluid" />
+                                    <img src="/image/business_category3.jpg" className="img-fluid" />
                                 </div>
                             </div>
                         </div>
@@ -58,22 +58,30 @@ const page = () => {
                                 </div>
                             </div>
                         </div>
-                        <div className="gray-bg cardMission rounded-5">
-                            <div className="row row-gap-4">
-                                <div className="col-12 col-lg-6 pe-lg-5">
-                                    <span className="mission_icon"><img src="/image/target.png" alt="Mission" /></span>
-                                    <div className="title mb-3">
-                                        <h3>Our Mission</h3>
+                        <div className="row row-gap-4">
+                            <div className="col-12 col-lg-6">
+                                <div className='bg-white cardMission rounded-5'>
+                                    <div className='flexDiv'>
+                                        <span className="mission_icon"><img src="/image/missionIcon.png" alt="Mission" /></span>
+                                        <div className="title mb-3">
+                                            <small>Purpose</small>
+                                            <h3>Our Mission</h3>
+                                        </div>
                                     </div>
                                     <div className="description">
                                         <p>To help Darwin residents and visitors discover the best local businesses – and to help those businesses thrive through simple, fair, and effective online visibility.</p>
                                         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dignissimos, minima consequuntur. Quod quisquam enim exercitationem mollitia pariatur, sit sed cupiditate qui molestiae culpa minus itaque adipisci, id expedita quidem repellat!</p>
                                     </div>
                                 </div>
-                                <div className="col-12 col-lg-6">
-                                    <span className="mission_icon"><img src="/image/visionary.png" alt="vision" /></span>
-                                    <div className="title mb-3">
-                                        <h3>Our Values</h3>
+                            </div>
+                            <div className="col-12 col-lg-6">
+                                <div className='bg-white cardMission rounded-5'>
+                                    <div className='flexDiv'>
+                                        <span className="mission_icon"><img src="/image/visionIcon.png" alt="vision" /></span>
+                                        <div className="title mb-3">
+                                            <small>Principles</small>
+                                            <h3>Our Values</h3>
+                                        </div>
                                     </div>
                                     <div className="description">
                                         <ul className="list-unstyled checkList">
@@ -105,7 +113,7 @@ const page = () => {
                                 </div>
                                 <div className="description">
                                     <p>Darwin is a place like no other. We have the Wet and the Dry, a booming defence and tourism sector, and some of Australia’s most resilient entrepreneurs. But local businesses face unique challenges – seasonal cash flow, high competition from interstate online stores, and a lack of affordable local advertising.</p>
-                                    <ul className="list-unstyled checkList column-2">
+                                    <ul className="list-unstyled checkList">
                                         <li>Nightcliff Markets</li>
                                         <li>Fannie Bay Shops</li>
                                         <li>Casuarina Hub</li>
@@ -115,7 +123,27 @@ const page = () => {
                             </div>
                             <div className="col-12 col-lg-5">
                                 <div className="imgBx rounded-4 overflow-hidden">
-                                    <img src="/image/card-article-img1.jpg" className="img-fluid"  />
+                                    <img src="/image/business_category5.jpg" className="img-fluid"  />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section className="joinUs">
+                    <div className="container">
+                        <div className="row">
+                            <div className="col-12">
+                                <div className="joinCta">
+                                    <div className="title">
+                                        <span className="title-tag">Join Us</span>
+                                        <h2 className='text-white mb-3'>Let’s Grow NT Together</h2>
+                                        <p>Add your business for free (or upgrade to a premium spotlight listing). No lock‑in contracts. No hidden fees.</p>
+                                        <p>Start exploring the best of Darwin. From tradies to hairdressers, restaurants to real estate agents – it’s all here.</p>
+                                    </div>
+                                    <div className='d-flex gap-3 mt-40'>
+                                        <a href="#" className="btn btn-theme rounded-3">Add Your Business Now</a>
+                                        <a href="#" className="btn btn-theme rounded-3">Browse Darwin Businesses</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -132,9 +160,9 @@ const page = () => {
                                 <p>Every listing is manually checked. We look for a Darwin street address, active phone number, and legitimate local operations. Fake or spam listings are removed immediately.</p>
                             </div>
                         </div>
-                        <div className="row row-gap-4">
+                        <div className="row row-gap-4 flex-row-reverse align-items-center">
                             <div className="col-12 col-lg-6">
-                                <div className="card rounded-4 gray-bg howWork border-0">
+                                <div className="card howWork border-0 py-0">
                                     <h3><strong>For users</strong> (finding a business)</h3>
                                     <ul className="list-unstyled checkList mb-0">
                                         <li>Go to the homepage or search box.</li>
@@ -145,48 +173,27 @@ const page = () => {
                                 </div>
                             </div>
                             <div className="col-12 col-lg-6">
-                                <div className="card rounded-4 gray-bg howWork border-0">
-                                    <h3><strong>For business owners</strong> (getting listed)</h3>
+                                <div className="imgBx">
+                                    <img src='/image/aboutUser.jpg' alt='Mision' width="100%" />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="row row-gap-4 mt-40 align-items-center">
+                            <div className="col-12 col-lg-6">
+                                <div className="card howWork border-0 py-0">
+                                    <h3><strong>For users</strong> (finding a business)</h3>
                                     <ul className="list-unstyled checkList mb-0">
-                                        <li>Click “List Your Business” (free or premium options).</li>
-                                        <li>Fill in your Darwin‑based address, category, photos, and description.</li>
-                                        <li>We verify your ABN and Darwin location (usually within 24 hours).</li>
-                                        <li>Once approved, your listing goes live – you can manage enquiries, add offers, and update hours anytime.</li>
+                                        <li>Go to the homepage or search box.</li>
+                                        <li>Type a keyword (e.g., “plumber”) or select a suburb.</li>
+                                        <li>Browse verified listings, read reviews, and see contact/opening hours.</li>
+                                        <li>Call, email, or visit – directly, with no middleman.</li>
                                     </ul>
                                 </div>
                             </div>
-                        </div>
-                    </div>
-                </section>
-                <section className="joinUs">
-                    <div className="container">
-                        <div className="row">
-                            <div className="col-12">
-                                <div className="title text-center">
-                                    <span className="title-tag">Join Us</span>
-                                    <h2>Let’s Grow NT Together</h2>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="row mt-80 row-gap-4">
-                            <div className="col-12 col-md-6">
-                                <div className="discount-bx dard-yellow-gradient d-flex align-items-center py-40">
-                                    <div className="discount-caption w-50">
-                                        <h4 className="text-white">For business owners</h4>
-                                        <p>Add your business for free (or upgrade to a premium spotlight listing). No lock‑in contracts. No hidden fees.</p>
-                                        <a href="#" className="btn btn-theme rounded-4">Add Your Business Now</a>
-                                    </div>
-                                    <div className="right-img w-50"><img src="/image/businessOwner.png"  className="img-fluid" /></div>
-                                </div>
-                            </div>
-                            <div className="col-12 col-md-6">
-                                <div className="discount-bx dard-blue-gradient d-flex align-items-center py-40">
-                                    <div className="discount-caption w-50">
-                                        <h4 className="text-white">For users</h4>
-                                        <p>Start exploring the best of Darwin. From tradies to hairdressers, restaurants to real estate agents – it’s all here.</p>
-                                        <a href="#" className="btn btn-theme rounded-4">Browse Darwin Businesses</a>
-                                    </div>
-                                    <div className="right-img w-50"><img src="/image/businessr_Idea.png"  className="img-fluid" /></div>
+                            <div className="col-12 col-lg-6">
+                                <div className="imgBx">
+                                    <img src='/image/aboutowner.jpg' alt='Vision' width="100%"  />
                                 </div>
                             </div>
                         </div>

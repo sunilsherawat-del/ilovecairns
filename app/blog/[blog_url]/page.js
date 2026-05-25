@@ -68,6 +68,25 @@ function page() {
         fatchBlogs();
     }, []);
 
+    // Banner Data =============>
+        
+    const [bannerImage, setBannerImage] = useState("");
+    useEffect(() => {
+    const fetchBanner = async () => {
+        try {
+        const response = await axios.get("front/banner-detail/2");
+        setBannerImage(response.data.data.banner_image);
+
+
+        } catch (error) {
+        console.log("Error====>", error);
+        }
+    };
+
+    fetchBanner();
+    }, []);
+    // Banner Data =============>
+
     const formatDate = (dateString) => {
         const date = new Date(dateString);
 
@@ -113,18 +132,30 @@ function page() {
                 <Navigation />
 
                 {/*inner banner section*/}
-                <section className="banner">
+                <section className="inner-banner" style={{ background:`url(${process.env.NEXT_PUBLIC_API_URL}/image/banner/${bannerImage}) no-repeat top center / cover`}}>
                     <div className="container">
-                        <div className="nm_banner">
-                            <img src={`${process.env.NEXT_PUBLIC_API_URL}/image/blog/banner/${blogBannerImage}`} alt="{Blogtitle}" className="img-fluid" />
+                        <div className="row justify-content-center">
+                            <div className="col-12 col-md-6 text-center">
+                                <nav aria-label="breadcrumb">
+                                    <ol className="breadcrumb justify-content-center">
+                                        <li className="breadcrumb-item"><a href="#">Home</a></li>
+                                        <li className="breadcrumb-item active" aria-current="page">Blog</li>
+                                    </ol>
+                                </nav>
+                                <h1>Feel the Beat of the Northern Territory</h1>
+                            </div>
                         </div>
                     </div>
                 </section>
+
                 <section className="hotel_info my-4">
                     <div className="container">
                         <div className="row row-gap-4">
                             <div className="col-12 col-lg-8">
-                                <div className="blog-decription">
+                                <div className="nm_banner">
+                                    <img src={`${process.env.NEXT_PUBLIC_API_URL}/image/blog/banner/${blogBannerImage}`} alt="{Blogtitle}" className="img-fluid" />
+                                </div>
+                                <div className="blog-decription mt-4">
                                     <h1>{Blogtitle}</h1>
                                     <div className="date-public">
                                         <span>Published on: <small>{formatDate(publishedDate)}</small></span>
@@ -140,91 +171,96 @@ function page() {
                                     <div className="cta-caption">
                                         <h2>Experience the Top End in comfort.</h2>
                                         <p>From Mindil Beach sunsets to Kakadu adventures your stay starts here.</p>
-                                        <a href="#" className="btn theme-white d-inline-flex text-uppercase btn-medium">Check Availability</a>
-                                        <a href="#" className="btn theme-black-gradient d-inline-flex text-uppercase btn-medium">Reserve Now</a>
+                                        <div className='d-flex gap-1'>
+                                            <a href="#" className="btn theme-white d-inline-flex text-uppercase btn-medium">Check Availability</a>
+                                            <a href="#" className="btn theme-black-gradient d-inline-flex text-uppercase btn-medium">Reserve Now</a>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                             <div className="col-12 col-lg-4">
-                                <div className="sidebar-event">
-                                    <div className="title">
-                                        <h3>See Other Blogs:</h3>
+                                <div className='positionFixed'>
+                                    <div className="sidebar-event">
+                                        <div className="title">
+                                            <h3>See Other Blogs:</h3>
+                                        </div>
+                                        <div className="card-article blog_article">
+                                            <ul className="list-unstyled">
+                                                {otherBlogs.map((blogs, index) => (
+                                                    <li className="align-items-center" key={index}>
+                                                        <a href={`/blog/${blogs.blog_url}`}><span className="card-article-img"><img src={`${process.env.NEXT_PUBLIC_API_URL}/image/blog/cover/${blogs.cover_image}`} alt={blogs.blog_title} className="img-fluid" /></span></a>
+                                                        <div className="article-caption">
+                                                            <a href="blog-detail.html">
+                                                                <h5>{blogs.blog_title}</h5>
+                                                                <p>{blogs.short_description}</p>
+                                                                <span><img src="/image/calendar-outline.svg" /> {formatDate(blogs.date_published)}</span>
+                                                            </a>
+                                                        </div>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        </div>
                                     </div>
-                                    <div className="card-article blog_article">
-                                        <ul className="list-unstyled">
-                                            {otherBlogs.map((blogs, index) => (
-                                                <li className="align-items-center" key={index}>
-                                                    <a href={`/blog/${blogs.blog_url}`}><span className="card-article-img"><img src={`${process.env.NEXT_PUBLIC_API_URL}/image/blog/cover/${blogs.cover_image}`} alt={blogs.blog_title} className="img-fluid" /></span></a>
-                                                    <div className="article-caption">
-                                                        <a href="blog-detail.html">
-                                                            <h5>{blogs.blog_title}</h5>
-                                                            <p>{blogs.short_description}</p>
-                                                            <span><img src="/image/calendar-outline.svg" /> {formatDate(blogs.date_published)}</span>
+                                    <div className="cta_bx rounded-5 business_detail_cta_sidebar blog_cta_sidebar mt-4 pt-4 pt-lg-5 ps-4 pe-0 pb-0 text-end">
+                                        <img src="/image/cta_BlogIcon.png" alt="blog post" className="img-fluid" style={{ width: '70%' }} />
+                                        <div className="caption">
+                                            <h4>Find the best hotels, restaurants, and guides near you.</h4>
+                                            <a href="#">Explore Listings <i className="far fa-long-arrow-right" /></a>
+                                        </div>
+                                    </div>
+                                    <div className="popular_blog mt-4">
+                                        <div className="title">
+                                            <h3>Popular reads:</h3>
+                                        </div>
+                                        <div className="row row-gap-3 mt-3">
+                                            {allPopularBlogs.map((PopularBlog, index) => (
+                                                <div className="col-6 col-sm-4 col-md-3 col-lg-6" key={index}>
+                                                    <div className="popularPost">
+                                                        <a href={`/blog/${PopularBlog.blog_url}`}>
+                                                            <span className="popular_blogPost"><img src={`${process.env.NEXT_PUBLIC_API_URL}/image/blog/cover/${PopularBlog.cover_image}`} alt={PopularBlog.blog_title} className="img-fluid" /></span>
+                                                            <h5>{PopularBlog.blog_title}</h5>
                                                         </a>
                                                     </div>
-                                                </li>
+                                                </div>
                                             ))}
-                                        </ul>
-                                    </div>
-                                </div>
-                                <div className="cta_bx rounded-5 business_detail_cta_sidebar blog_cta_sidebar mt-4 pt-4 pt-lg-5 ps-4 pe-0 pb-0 text-end">
-                                    <img src="/image/blog_sidebarCta.png" alt="blog post" className="img-fluid" style={{ width: '70%' }} />
-                                    <div className="caption">
-                                        <h4>Find the best hotels, restaurants, and guides near you.</h4>
-                                        <a href="#">Explore Listings <i className="far fa-long-arrow-right" /></a>
-                                    </div>
-                                </div>
-                                <div className="popular_blog mt-4">
-                                    <div className="title">
-                                        <h3>Popular reads:</h3>
-                                    </div>
-                                    <div className="row row-gap-3 mt-4">
-                                        {allPopularBlogs.map((PopularBlog, index) => (
-                                            <div className="col-6 col-sm-4 col-md-3 col-lg-6" key={index}>
+
+                                            {/* <div className="col-6 col-sm-4 col-md-3 col-lg-6">
                                                 <div className="popularPost">
-                                                    <a href={`/blog/${PopularBlog.blog_url}`}>
-                                                        <span className="popular_blogPost"><img src={`${process.env.NEXT_PUBLIC_API_URL}/image/blog/cover/${PopularBlog.cover_image}`} alt={PopularBlog.blog_title} className="img-fluid" /></span>
-                                                        <h5>{PopularBlog.blog_title}</h5>
+                                                    <a href="blog-detail.html">
+                                                        <span className="popular_blogPost"><img src="/image/blog-postImg1.jpg" alt="blog post" className="img-fluid" /></span>
+                                                        <h5>Best Time of Year to Explore the Top End</h5>
                                                     </a>
                                                 </div>
                                             </div>
-                                        ))}
-
-                                        {/* <div className="col-6 col-sm-4 col-md-3 col-lg-6">
-                                            <div className="popularPost">
-                                                <a href="blog-detail.html">
-                                                    <span className="popular_blogPost"><img src="/image/blog-postImg1.jpg" alt="blog post" className="img-fluid" /></span>
-                                                    <h5>Best Time of Year to Explore the Top End</h5>
-                                                </a>
+                                            <div className="col-6 col-sm-4 col-md-3 col-lg-6">
+                                                <div className="popularPost">
+                                                    <a href="blog-detail.html">
+                                                        <span className="popular_blogPost"><img src="/image/blog-postImg1.jpg" alt="blog post" className="img-fluid" /></span>
+                                                        <h5>Must-Visit Cultural Spots in Darwin</h5>
+                                                    </a>
+                                                </div>
                                             </div>
+                                            <div className="col-6 col-sm-4 col-md-3 col-lg-6">
+                                                <div className="popularPost">
+                                                    <a href="blog-detail.html">
+                                                        <span className="popular_blogPost"><img src="/image/blog-postImg1.jpg" alt="blog post" className="img-fluid" /></span>
+                                                        <h5>Best Time of Year to Explore the Top End</h5>
+                                                    </a>
+                                                </div>
+                                            </div> */}
                                         </div>
-                                        <div className="col-6 col-sm-4 col-md-3 col-lg-6">
-                                            <div className="popularPost">
-                                                <a href="blog-detail.html">
-                                                    <span className="popular_blogPost"><img src="/image/blog-postImg1.jpg" alt="blog post" className="img-fluid" /></span>
-                                                    <h5>Must-Visit Cultural Spots in Darwin</h5>
-                                                </a>
-                                            </div>
-                                        </div>
-                                        <div className="col-6 col-sm-4 col-md-3 col-lg-6">
-                                            <div className="popularPost">
-                                                <a href="blog-detail.html">
-                                                    <span className="popular_blogPost"><img src="/image/blog-postImg1.jpg" alt="blog post" className="img-fluid" /></span>
-                                                    <h5>Best Time of Year to Explore the Top End</h5>
-                                                </a>
-                                            </div>
-                                        </div> */}
                                     </div>
-                                </div>
-                                <div className="cta_bx rounded-5 business_detail_cta_sidebar discount_cta mt-4">
-                                    <img src="/image/discount.png" alt="blog post" className="img-fluid" />
-                                    <h4>Get exclusive discounts on Tours &amp; Activities in Darwin.</h4>
-                                    <a href="#">Book Now <i className="far fa-long-arrow-right" /></a>
+                                    <div className="cta_bx rounded-5 business_detail_cta_sidebar dard-blue-gradient mt-4">
+                                        <img src="/image/travel-sales.png" alt="blog post" className="img-fluid" />
+                                        <h4>Get exclusive discounts on Tours &amp; Activities in Darwin.</h4>
+                                        <a href="#">Book Now <i className="far fa-long-arrow-right" /></a>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </section>
+
                 <section className="category-profession my-80">
                     <div className="container">
                         <div className="row">
@@ -258,11 +294,8 @@ function page() {
                     </div>
                 </section>
 
-
                 <Footer />
             </div>
-
-
         </>
     )
 }

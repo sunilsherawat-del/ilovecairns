@@ -55,7 +55,7 @@ function page() {
                 <Navigation />
                 {/* {/inner banner section/} */}
 
-                <section className="inner-banner" style={{ background: 'url(/image/profession-listing.png) no-repeat center center / cover' }}>
+                <section className="inner-banner" style={{ background: 'url(/image/bannerContact.jpg) no-repeat center center / cover' }}>
                     <div className="container">
                         <div className="row">
                             <div className="col-12 text-center">
@@ -75,53 +75,39 @@ function page() {
                     <div className="container">
                         <div className="row justify-content-center">
                             <div className="col-12 col-lg-11 col-xl-10">
-                                <div className="loginWrapper">
-                                    <div className="loginBx bg-white">
-                                        <div className="loginInfo">
-                                            <div className="welcomeInfo">
-                                                <h2>Contact Us</h2>
-                                                <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Cumque saepe tempore officiis numquam facere maxime quo vitae</p>
-                                            </div>
-                                            <div className="f-social f-nav">
-                                                <h5><span>/</span> Follow Us</h5>
-                                                <ul className="social-list">
-                                                    <li><a href="#"><img src="/image/social-facebook.svg" /></a></li>
-                                                    <li><a href="#"><img src="/image/social-instagram.svg" /></a></li>
-                                                    <li><a href="#"><img src="/image/social-twitter.svg" /></a></li>
-                                                    <li><a href="#"><img src="/image/social-linkedin.svg" /></a></li>
-                                                </ul>
-                                            </div>
+                                <div className="contactWrapper">
+                                    <div className="contactInfo">
+                                        <div className="welcomeInfo text-center mb-4">
+                                            <h2>Contact Us</h2>
+                                            <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Cumque saepe tempore officiis numquam facere maxime quo vitae</p>
                                         </div>
-                                        <div className="ContactBx">
-                                            <div className="request-callback">
-                                                <form onSubmit={handleSubmit}>
-                                                    <div className="form-group">
-                                                        <div className="input-bx">
-                                                            <span className="icon"><img src="/image/user-icon.svg"  /></span>
-                                                            <input type="text" placeholder="Your Name" name="name" className="form-control" onChange={(e) => setName(e.target.value)}/>
-                                                            {errors.name && <small className="text-danger">{errors.name}</small>}
-                                                        </div>
+                                    </div>
+                                    <div className="contactBx">
+                                        <div className="request-callback">
+                                            <form onSubmit={handleSubmit}>
+                                                <div className="form-group">
+                                                    <div className="input-bx">
+                                                        <input type="text" placeholder="Your Name" name="name" className="form-control" onChange={(e) => setName(e.target.value)}/>
+                                                        {errors.name && <small className="text-danger">{errors.name}</small>}
                                                     </div>
-                                                    <div className="form-group">
-                                                        <div className="input-bx">
-                                                            <span className="icon"><img src="/image/email-icon.svg"  /></span>
-                                                            <input type="email" placeholder="Email" name="email" className="form-control" onChange={(e) => setEmail(e.target.value)} />
-                                                            {errors.email && <small className="text-danger">{errors.email}</small>}
-                                                        </div>
+                                                </div>
+                                                <div className="form-group">
+                                                    <div className="input-bx">
+                                                        <input type="email" placeholder="Email" name="email" className="form-control" onChange={(e) => setEmail(e.target.value)} />
+                                                        {errors.email && <small className="text-danger">{errors.email}</small>}
                                                     </div>
-                                                    <div className="form-group">
-                                                        <div className="input-bx">
-                                                            <span className="icon"><img src="/image/call-icon.svg"  /></span>
-                                                            <input type="tel" placeholder="Phone" name="phone" className="form-control" onChange={(e) => setPhone(e.target.value)} />
-                                                            {errors.phone && <small className="text-danger">{errors.phone}</small>}
-                                                        </div>
+                                                </div>
+                                                <div className="form-group">
+                                                    <div className="input-bx">
+                                                        <input type="tel" placeholder="Phone" name="phone" className="form-control" onChange={(e) => setPhone(e.target.value)} />
+                                                        {errors.phone && <small className="text-danger">{errors.phone}</small>}
                                                     </div>
-                                                    <div className="form-floating mb-3 form-icon user">
-                                                        <textarea  id="Message" placeholder="Your Message" rows={4} defaultValue={""} onChange={(e) => setMessage(e.target.value)} />
-                                                    </div>
-                                                    <button type="submit" className="btn btn-theme-gradient mt-2">Submit</button>
-                                                </form>
-                                            </div>
+                                                </div>
+                                                <div className="form-floating mb-3 form-icon user">
+                                                    <textarea  id="Message" placeholder="Your Message" rows={4} defaultValue={""} onChange={(e) => setMessage(e.target.value)} />
+                                                </div>
+                                                <button type="submit" className="btn btn-theme-gradient mt-2">Submit</button>
+                                            </form>
                                         </div>
                                     </div>
                                 </div>
@@ -129,7 +115,18 @@ function page() {
                         </div>
                     </div>
                 </section>
-
+                <div className="map">
+                    <iframe
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3757.5246298810544!2d75.74433740859594!3d26.894065876560894!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x396db46e83bfef3d%3A0x143465d12beda69c!2sJagvimal%20Consultants%20%7C%20Study%20Abroad%20Consultants%20in%20Jaipur%20%26%20IELTS%2C%20PTE!5e1!3m2!1sen!2sin!4v1779538318924!5m2!1sen!2sin"
+                        width="100%"
+                        height="400"
+                        style={{ border: 0 }}
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                        allowFullScreen
+                        title="Google Map"
+                    ></iframe>
+                </div> 
                 <Footer />
             </div>
 

@@ -73,12 +73,12 @@ function page() {
                         </div>
                     </div>
                 </section>
-                <div className="inner-shadow" />
+                <div className="inner-shadow"></div>
                 <section className="blog my-80">
                     <div className="container">
                         <div className="row row-gap-4">
                             {allBlogs.map((blog, index) => (
-                            <div className="col-12 col-sm-6 col-md-4 col-lg-3" key={index}>
+                            <div className="col-12 col-sm-6 col-md-6" key={index}>
                                 <div className="blog-list align-items-center">
                                     <a href={`/blog/${blog.blog_url}`}>
                                         <span className="card-article-img"><img src={`${process.env.NEXT_PUBLIC_API_URL}/image/blog/cover/${blog.cover_image}`} alt={blog.blog_title} className="img-fluid" /></span>

@@ -204,8 +204,6 @@ export default function Home() {
       router.push(`/business/${selectedBusiness.business_url}`);
       return;
     }
-
-
   };
 
 
@@ -753,7 +751,7 @@ export default function Home() {
                   </div>
                   <div className="row row-gap-4">
                     {allBlogs.map((blog, index) => (
-                      <div className="col-12 col-sm-6 col-md-4 col-lg-3" key={index}>
+                      <div className="col-12 col-sm-6 col-md-6" key={index}>
                         <div className="blog-list align-items-center">
                           <a href={`/blog/${blog.blog_url}`}>
                             <span className="card-article-img"><img src={`${process.env.NEXT_PUBLIC_API_URL}/image/blog/cover/${blog.cover_image}`} alt={blog.blog_title} className="img-fluid" /></span>
@@ -804,25 +802,41 @@ export default function Home() {
             </div>
             <div className="row mt-40 row-gap-4">
               <div className="col-12 col-md-6">
-                <div className="discount-bx dard-yellow-gradient d-flex align-items-center" data-aos="fade-left">
-                  <div className="discount-caption">
-                    <span><img src="/image/discount-icon.svg" /></span>
+                <div className="discount-bx dard-pink-gradient d-flex align-items-center food h-100" data-aos="fade-left">
+                  <div class="deco-circle deco-1"></div>
+                  <div class="deco-circle deco-2"></div>
+                  <div className="discount-caption w-100 pe-3">
+                    {/* <span><img src="/image/discount-icon.svg" /></span> */}
                     <div dangerouslySetInnerHTML={{ __html: discountPageDescriptionOne }}>
                     </div>
+                    <div class="card-right">
+                      <span class="food-emoji" aria-hidden="true">🍔</span>
+                    </div>
+                    <div class="card-bottom">
+                      <span class="validity-badge"><i class="ti ti-clock" aria-hidden="true"></i> {discountPagetitleOne}</span>
+                      <button class="claim-btn" onclick="sendPrompt">Claim Now ↗</button>
+                    </div>
                   </div>
-                  <div className="right-img"><img src={`${process.env.NEXT_PUBLIC_API_URL}/image/banner/${discountbannerImageOne}`} alt="" className="img-fluid" /></div>
-                  <span className="pill">{discountPagetitleOne}</span>
+                  {/* <div className="right-img"><img src={`${process.env.NEXT_PUBLIC_API_URL}/image/banner/${discountbannerImageOne}`} alt="" className="img-fluid" /></div> */}
                 </div>
               </div>
               <div className="col-12 col-md-6">
-                <div className="discount-bx dard-blue-gradient d-flex align-items-end" data-aos="fade-right">
-                  <div className="discount-caption">
-                    <span><img src="/image/discount-icon.svg" /></span>
+                <div className="discount-bx dard-blue-gradient d-flex align-items-end service h-100" data-aos="fade-right">
+                  <div class="deco-circle deco-1"></div>
+                  <div class="deco-circle deco-2"></div>
+                  <div className="discount-caption w-100 pe-3">
+                    {/* <span><img src="/image/discount-icon.svg" /></span> */}
                     <div dangerouslySetInnerHTML={{ __html: discountPageDescriptionTwo }}>
                     </div>
+                    <div class="card-right">
+                      <span class="food-emoji" aria-hidden="true">🏨</span>
+                    </div>
+                    <div class="card-bottom">
+                      <span class="validity-badge"><i class="ti ti-clock" aria-hidden="true"></i> {discountPagetitleTwo}</span>
+                      <button class="claim-btn" onclick="sendPrompt">Claim Now ↗</button>
+                    </div>
                   </div>
-                  <div className="right-img"><img src={`${process.env.NEXT_PUBLIC_API_URL}/image/banner/${discountbannerImageTwo}`} alt={discountPagetitleTwo} className="img-fluid" /></div>
-                  <span className="pill">{discountPagetitleTwo}</span>
+                  {/* <div className="right-img"><img src={`${process.env.NEXT_PUBLIC_API_URL}/image/banner/${discountbannerImageTwo}`} alt={discountPagetitleTwo} className="img-fluid" /></div> */}
                 </div>
               </div>
             </div>

@@ -93,7 +93,7 @@ const Page = () => {
                 className="inner-banner"
                 style={{
                     background:
-                        "url(/image/profession-listing.png) no-repeat center center / cover",
+                        "url(/image/businessBanner.jpg) no-repeat center center / cover",
                 }}
             >
                 <div className="container">
